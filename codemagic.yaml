@@ -1,0 +1,35 @@
+workflows:
+  android:
+    name: SAM Shadow Switch
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      java: 17
+      vars:
+        GRADLE_VER: "8.7"
+        PACKAGE_NAME: "com.mohammadsam.codswitcher"
+    scripts:
+      - name: SDK path
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+          echo "SDK=$ANDROID_SDK_ROOT"
+      - name: Gradle
+        script: |
+          set -e
+          curl -sSL -o /tmp/g.zip "https://services.gradle.org/distributions/gradle-$GRADLE_VER-bin.zip"
+          unzip -q /tmp/g.zip -d /tmp
+          chmod +x /tmp/gradle-$GRADLE_VER/bin/gradle
+          /tmp/gradle-$GRADLE_VER/bin/gradle --version
+      - name: Build
+        script: |
+          cd android
+          /tmp/gradle-$GRADLE_VER/bin/gradle --no-daemon --stacktrace assembleRelease
+    artifacts:
+      - android/app/build/outputs/**/*.apk
+    publishing:
+      email:
+        recipients:
+          - YOUR_EMAIL@gmail.com
+        notify:
+          success: true
+          failure: true
