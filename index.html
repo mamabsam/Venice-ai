@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAM • SHADOW SWITCH</title>
+<meta name="theme-color" content="#06080b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--cy:#00e5ff;--rd:#ff2d55;--bg:#06080b;--ln:#131c26;--gr:#00d68f}
+html,body{margin:0;background:var(--bg);color:#e8eef6;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+body{min-height:100dvh;padding-bottom:40px;overflow-x:hidden}
+.hero{position:relative;height:205px;overflow:hidden;border-bottom:1px solid var(--ln)}
+.hero svg{width:100%;height:100%;display:block}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,var(--bg))}
+.top{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+justify-content:flex-end;padding-bottom:12px;z-index:2}
+h1{margin:0;font-size:30px;color:#fff;text-shadow:0 0 18px var(--cy),0 0 44px rgba(0,229,255,.45)}
+.sub{font-size:12px;color:#7f8fa4;letter-spacing:2px;margin-top:2px}
+.count{margin-top:8px;font-size:12.5px;color:var(--rd);font-weight:700;
+border:1px solid #33121b;background:#160a0f;border-radius:99px;padding:5px 14px}
+.count b{color:#fff;font-size:15px}
+.wrap{padding:16px;max-width:560px;margin:auto}
+label{font-size:11.5px;color:#6d7d92;display:block;margin-bottom:5px}
+.field{margin-bottom:11px}
+input{width:100%;padding:14px 13px;border-radius:13px;background:#0b1017;
+border:1px solid var(--ln);color:#fff;font-size:14px;outline:none;transition:.18s}
+input:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+#mode{display:none;margin:4px 0 12px;font-size:12.5px;padding:9px 12px;border-radius:10px;
+background:#0a1622;border:1px solid #12314a;color:var(--cy)}
+#mode.on{display:block}
+#mode b{color:#fff}
+#go{width:100%;padding:17px;border:0;border-radius:15px;font-size:16.5px;font-weight:800;
+color:#fff;margin-top:6px;background:linear-gradient(135deg,#1e88ff,#0047c2);
+box-shadow:0 8px 26px rgba(30,136,255,.35)}
+#go:active{transform:scale(.975)}
+#go:disabled{opacity:.55;box-shadow:none}
+#tgb{margin-top:9px;padding:12px;border-radius:13px;background:#0a1520;
+border:1px solid #12314a;color:var(--cy);font-size:13.5px;width:100%}
+.steps{margin-top:16px;display:none;flex-direction:column;gap:8px}
+.steps.on{display:flex}
+.step{display:flex;align-items:center;gap:10px;font-size:13px;color:#5b6b80;
+background:#080d13;border:1px solid #0e161f;border-radius:11px;padding:11px}
+.step .dot{width:9px;height:9px;border-radius:99px;background:#25313d;flex:0 0 auto}
+.step.act{color:#fff;border-color:#123a4a}
+.step.act .dot{background:var(--cy);animation:p 1s infinite}
+.step.ok{color:#8ff0d2}.step.ok .dot{background:var(--gr)}
+@keyframes p{50%{opacity:.25}}
+.hint{display:none;margin-top:11px;font-size:12.5px;color:#ffb020;background:#1a1305;
+border:1px solid #3d2c07;padding:11px;border-radius:11px}
+.hint.on{display:block}
+.hint input{margin-top:8px}
+.hint button{margin-top:8px;padding:9px 18px;border-radius:9px;border:0;background:#ffb020;font-weight:700}
+.err{display:none;margin-top:12px;font-size:13px;color:#ff6b81}
+.err.on{display:block}
+#tgv{position:fixed;inset:0;background:rgba(2,4,7,.95);z-index:70;display:none;
+align-items:center;justify-content:center;padding:14px}
+#tgv.on{display:flex}
+.tgb{width:100%;max-width:420px;height:78dvh;background:#0a0f16;border:1px solid #12314a;
+border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.tgh{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;
+border-bottom:1px solid #12314a;font-size:13px;color:var(--cy)}
+.tgh button{border:0;background:#12212e;color:#fff;border-radius:8px;padding:5px 11px}
+.tgb iframe{flex:1;border:0;background:#fff}
+.tga{margin:10px;padding:11px;text-align:center;border-radius:11px;
+background:#1e88ff;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700}
+#lock{position:fixed;inset:0;background:#04060a;z-index:80;display:none;
+align-items:center;justify-content:center;text-align:center;padding:26px}
+#lock.on{display:flex}
+#lock h2{color:var(--rd);font-size:20px}
+#lock p{color:#7f8fa4;font-size:13.5px;line-height:1.9}
+#ok{position:fixed;inset:0;background:rgba(3,6,10,.95);z-index:90;display:none;
+align-items:center;justify-content:center;flex-direction:column;gap:15px}
+#ok.on{display:flex}
+.ring{width:132px;height:132px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .b{stroke:#0d2b25}
+.ring .a{stroke:#00ffc2;stroke-dasharray:389;stroke-dashoffset:389;transition:stroke-dashoffset .55s}
+#ok.on .ring .a{stroke-dashoffset:0}
+.ring .t{font-size:54px;color:#00ffc2;text-shadow:0 0 22px #00ffc2;
+transform:scale(.4);transition:transform .4s cubic-bezier(.2,1.7,.5,1)}
+#ok.on .ring .t{transform:scale(1)}
+#ok h3{margin:0;font-size:19px;color:#fff}
+#ok p{margin:0;font-size:13px;color:#8fa2b8;text-align:center;padding:0 20px}
+#ok button{margin-top:6px;padding:12px 34px;border-radius:12px;border:0;background:#1e88ff;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="g1" cx="50%" cy="45%" r="62%">
+<stop offset="0" stop-color="#0d3b4d"/><stop offset="1" stop-color="#04070a"/></radialGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2d55"/></linearGradient>
+</defs>
+<rect width="400" height="210" fill="url(#g1)"/>
+<g fill="#ff5c39" opacity=".85">
+<circle cx="42" cy="150" r="1.6"/><circle cx="78" cy="62" r="1.2"/><circle cx="330" cy="140" r="1.7"/>
+<circle cx="292" cy="52" r="1.3"/><circle cx="205" cy="28" r="1.1"/><circle cx="120" cy="180" r="1.4"/>
+<circle cx="360" cy="90" r="1.1"/><circle cx="30" cy="40" r="1.3"/></g>
+<g transform="translate(200 108)">
+<path d="M0-52c-27 0-45 19-45 44 0 16 7 24 7 33 0 6 5 9 11 9h54c6 0 11-3 11-9 0-9 7-17 7-33 0-25-18-44-45-44z" fill="#c9d6e0" opacity=".93"/>
+<path d="M0-52c-27 0-45 19-45 44 0 16 7 24 7 33 0 6 5 9 11 9h54c6 0 11-3 11-9 0-9 7-17 7-33 0-25-18-44-45-44z" fill="none" stroke="url(#g2)" stroke-width="1.6"/>
+<ellipse cx="-16" cy="-6" rx="11" ry="9" fill="#02070a"/>
+<ellipse cx="16" cy="-6" rx="11" ry="9" fill="#02070a"/>
+<rect x="-33" y="-15" width="66" height="9" rx="4" fill="#0b2b38" opacity=".9"/>
+<rect x="-33" y="-15" width="66" height="3" rx="2" fill="#00e5ff" opacity=".8"/>
+<path d="M-9 14v11M0 12v13M9 14v11" stroke="#8fa3b3" stroke-width="2.4"/>
+<path d="M-45-2c-13 3-19 14-17 24M45-2c13 3 19 14 17 24" stroke="#a8bac7" stroke-width="2.2" fill="none" opacity=".7"/>
+</g>
+<path d="M300 210c0-30 8-44 20-50 9-5 22-3 26 7 5 12 2 26-6 43z" fill="#02060a" opacity=".85"/>
+<path d="M96 210c0-26-7-40-18-46-8-4-19-2-23 6-5 11-2 24 5 40z" fill="#02060a" opacity=".7"/>
+<g stroke="#00e5ff" opacity=".07"><path d="M0 30h400M0 70h400M0 110h400M0 150h400M0 190h400"/></g>
+</svg>
+<div class="top">
+<h1>محمد سام</h1>
+<div class="sub">مدیریت محمد سام</div>
+<div class="count">تغییر موفق: <b id="cnt">0</b> بار</div>
+</div>
+</div>
+
+<div class="wrap">
+<div class="field"><label>ایمیل اکانت فعلی</label>
+<input id="a" type="email" inputmode="email" autocomplete="off" placeholder="old@mail.com"></div>
+<div class="field"><label>ایمیل اکانت جدید</label>
+<input id="b" type="email" inputmode="email" autocomplete="off" placeholder="new@mail.com"></div>
+<div class="field"><label>رمز اکانت جدید</label>
+<input id="c" type="password" autocomplete="off" placeholder="••••••••"></div>
+
+<div id="mode"></div>
+<button id="go">شروع</button>
+<button id="tgb">کانال تلگرام</button>
+
+<div class="steps" id="steps"></div>
+<div class="hint" id="hint">کد تأیید به ایمیل رفت. کد را وارد کن:
+<input id="code" inputmode="numeric" maxlength="8" placeholder="123456">
+<button id="send">ارسال کد</button></div>
+<div class="err" id="err"></div>
+</div>
+
+<div id="tgv"><div class="tgb">
+<div class="tgh"><span>کانال محمد سام</span><button id="tgx">بستن</button></div>
+<iframe id="tgf" title="telegram"></iframe>
+<a class="tga" id="tga" href="#" target="_blank">عضویت در کانال</a>
+</div></div>
+
+<div id="lock"><div>
+<h2>برنامه قفل است</h2>
+<p>فقط روی گوشی اصلی محمد سام باز می‌شود.</p>
+</div></div>
+
+<div id="ok">
+<div class="ring">
+<svg viewBox="0 0 132 132"><circle class="b" cx="66" cy="66" r="62"/><circle class="a" cx="66" cy="66" r="62"/></svg>
+<div class="t">✓</div></div>
+<h3 id="okh">انجام شد</h3>
+<p id="okmsg"></p>
+<button onclick="document.getElementById('ok').classList.remove('on')">باشه</button>
+</div>
+
+<script>
+const API = "https://YOUR-APP.fly.dev";
+const TG  = "https://t.me/YOUR_CHANNEL";
+const $ = id => document.getElementById(id);
+
+const S = {
+  password: ["اتصال امن به Activision","ورود به اکانت","باز کردن امنیت حساب",
+             "ثبت رمز جدید","بررسی نهایی رمز"],
+  email:    ["اتصال امن به Activision","ورود یا ریست رمز","باز کردن تنظیمات",
+             "درخواست تغییر ایمیل","خواندن ایمیل تأیید","ثبت کد","بررسی نهایی اکانت"]
+};
+
+let dev = localStorage.getItem("dev");
+if (!dev) { dev = crypto.randomUUID(); localStorage.setItem("dev", dev); }
+
+fetch(API + "/bind", {method:"POST", headers:{"X-Device":dev}})
+  .then(r => { if (r.status === 403) $("lock").classList.add("on"); }).catch(()=>{});
+
+const loadCount = () => fetch(API + "/count").then(r => r.text())
+  .then(n => $("cnt").textContent = n).catch(()=>{});
+loadCount();
+
+function detect(){
+  const a = $("a").value.trim().toLowerCase(), b = $("b").value.trim().toLowerCase();
+  if (!a || !b) { $("mode").classList.remove("on"); return null; }
+  if (a === b) {
+    $("mode").innerHTML = "تشخیص خودکار: <b>تغییر رمز</b> (ایمیل‌ها یکی)";
+    $("mode").classList.add("on"); return "password";
+  }
+  $("mode").innerHTML = "تشخیص خودکار: <b>تغییر ایمیل + رمز</b>";
+  $("mode").classList.add("on"); return "email";
+}
+$("a").oninput = detect; $("b").oninput = detect;
+
+function openTg(){
+  $("tga").href = TG;
+  const f = $("tgf");
+  if (!f.getAttribute("src") || f.getAttribute("src") === "about:blank") f.src = TG + "?embed=1";
+  $("tgv").classList.add("on");
+}
+$("tgb").onclick = openTg;
+$("tgx").onclick = () => $("tgv").classList.remove("on");
+if (!localStorage.getItem("tg")) { localStorage.setItem("tg","1"); openTg(); }
+
+function paint(i, m){
+  const list = S[m] || S.email;
+  $("steps").classList.add("on");
+  $("steps").innerHTML = list.map((s,k) =>
+    '<div class="step ' + (k<i?'ok':k===i?'act':'') + '"><span class="dot"></span><span>' + s + '</span></div>').join("");
+}
+
+let jobId = null, mode = "email";
+$("go").onclick = async () => {
+  const a = $("a").value.trim(), b = $("b").value.trim(), c = $("c").value;
+  $("err").classList.remove("on");
+  if (!a || !b || !c) return fail("هر سه فیلد لازم است.");
+  if (!/^\S+@\S+\.\S+$/.test(a) || !/^\S+@\S+\.\S+$/.test(b)) return fail("ایمیل معتبر نیست.");
+  if (c.length < 6) return fail("رمز حداقل ۶ کاراکتر.");
+  mode = detect() || "email";
+
+  $("go").disabled = true; $("go").textContent = "در حال انجام...";
+  paint(0, mode);
+  try {
+    const r = await fetch(API + "/switch", {
+      method:"POST", headers:{"Content-Type":"application/json","X-Device":dev},
+      body: JSON.stringify({emailNow:a, emailNew:b, passNew:c})
+    });
+    if (r.status === 403) { $("lock").classList.add("on"); throw new Error("قفل"); }
+    const j = await r.json();
+    if (!j.id) throw new Error(j.error || "سرور پاسخ نداد");
+    jobId = j.id; watch();
+  } catch(e){ done(false, e.message); }
+};
+
+async function watch(){
+  for (let n = 0; n < 180; n++){
+    await new Promise(r => setTimeout(r, 1300));
+    let j;
+    try { j = await (await fetch(API + "/job/" + jobId)).json(); } catch { continue; }
+    if (j.step != null) paint(j.step, j.mode || mode);
+    if (j.needCode) $("hint").classList.add("on");
+    if (j.status === "ok") return done(true, j.msg, j.mode);
+    if (j.status === "fail") return done(false, j.msg);
+  }
+  done(false, "زمان تمام شد.");
+}
+
+$("send").onclick = async () => {
+  const v = $("code").value.trim();
+  if (v.length < 4) return;
+  $("hint").classList.remove("on");
+  await fetch(API + "/code/" + jobId, {method:"POST",
+    headers:{"Content-Type":"application/json"}, body: JSON.stringify({code:v})}).catch(()=>{});
+};
+
+function done(ok, msg, m){
+  $("go").disabled = false; $("go").textContent = "شروع";
+  if (ok){
+    $("okh").textContent = (m === "password") ? "رمز عوض شد" : "اکانت عوض شد";
+    $("okmsg").textContent = msg || "";
+    $("ok").classList.add("on"); loadCount();
+    if (window.Native) Native.notify(msg || "انجام شد");
+  } else {
+    $("steps").classList.remove("on"); paint(0, mode); fail(msg);
+  }
+}
+function fail(m){ $("err").textContent = "خطا: " + m; $("err").classList.add("on"); }
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
