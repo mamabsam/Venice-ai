@@ -1,0 +1,11 @@
+{
+  "name": "SAM Shadow Switch",
+  "short_name": "SAM",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06080b",
+  "theme_color": "#06080b",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
